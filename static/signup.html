@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <script src="./signup.js" defer></script>
+</head>
+<body>
+    <h1>holy signup</h1>
+    <form id="app">
+        input: <input type="text" id="username" v-model="username" placeholder="Username"><br>
+        email: <input type="email" id="email" v-model="email" placeholder="Email"><br>
+        password: <input type="password" id="password" v-model="password" placeholder="Password"><br>
+        confirm password: <input type="password" id="confirmPassword" v-model="confirmPassword" placeholder="Confirm Password"><br>
+        <input type="checkbox" id="terms"> I agree to the terms and conditions
+        <label for="terms"> I agree to the terms and conditions</label><br>
+        <button id="signupButton" v-on:click="signupUser">Sign Up</button>
+    </form>
+</body>
+</html>
