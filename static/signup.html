@@ -6,8 +6,17 @@
     <title>Sign Up</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="./signup.js" defer></script>
+    <link rel="stylesheet" type="text/css" href="master.css">
 </head>
 <body>
+    <nav>
+        <a href="home.html">
+            <img src="..\assets\logo.png" alt="Logo" class="logo">
+        </a>
+        <div class="profile">
+                <img src="..\assets\person.png" alt="Profile" class="profile-icon">
+            </div>
+    </nav>
     <h1>holy signup</h1>
     <div id="signupForm">
         <p v-if="message">{{message}}</p>
@@ -20,8 +29,6 @@
         <label for="terms"> I agree to the terms and conditions</label><br>
         <button type="submit">Sign Up</button>
     </form>
-        <p v-if="message">{{message}}</p>
-        <button v-on:click="test">Test</button>
     </div>
 </body>
 </html>
