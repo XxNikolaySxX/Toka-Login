@@ -53,6 +53,29 @@ def signup_user():
 
         return jsonify({'message': 'User registered successfully'}), 201
 
+@app.route('/api/login', methods=['GET'])
+def login_user():
+    data = request.get_json()
+    username = data.get('username')
+    email = data.get('email')
+    password = data.get('password')
+
+    print(f"Received login request: username={username}, email={email}, password={password}")
+
+    if not username:
+        return jsonify({'error': 'Username is required'}), 400
+    if not email:
+        return jsonify({'error': 'Email is required'}), 400
+    if not password:
+        return jsonify({'error': 'Password is required'}), 400
+
+    with sqlite3.connect('database/users.db') as conn:
+            cursor = conn.cursor()
+            cursor.execute('''
+            SELECT * 
+            FROM users 
+            WHERE username = ? AND email = ? AND password = ?', 
+            (username, email, password''')
 
 if __name__ == '__main__':
     init_db()

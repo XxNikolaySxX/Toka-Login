@@ -9,7 +9,9 @@
 </head>
 <body>
     <h1>holy signup</h1>
-    <form id="app" v-on:submit.prevent="signup">
+    <div id="signupForm">
+        <p v-if="message">{{message}}</p>
+    <form  v-on:submit.prevent="signup">
         input: <input type="text" id="username" v-model="username" placeholder="Username"><br>
         email: <input type="email" id="email" v-model="email" placeholder="Email"><br>
         password: <input type="password" id="password" v-model="password" placeholder="Password"><br>
@@ -18,5 +20,8 @@
         <label for="terms"> I agree to the terms and conditions</label><br>
         <button type="submit">Sign Up</button>
     </form>
+        <p v-if="message">{{message}}</p>
+        <button v-on:click="test">Test</button>
+    </div>
 </body>
 </html>

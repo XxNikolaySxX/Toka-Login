@@ -4,7 +4,8 @@ Vue.createApp({
             username: '',
             email: '',
             password: '',
-            confirmPassword: ''
+            confirmPassword: '',
+            message: '',
         }
     },
     methods: {
@@ -28,14 +29,19 @@ Vue.createApp({
                 });
                 const result = await response.json();
                 console.log('Signup result:', result);
+                if (result.success) {
+                    this.message = 'Signup successful!';
+                } else {
+                    this.message = 'An error occurred during signup.';
+                }
             }
         },
         checkPasswordMatch() {
             if (this.password !== this.confirmPassword) {
-                alert('Passwords do not match!');
+                this.message = 'Passwords do not match!';
                 return false;
             }
             return true;
         }
     }
-}).mount('body')
+}).mount('#signupForm')
