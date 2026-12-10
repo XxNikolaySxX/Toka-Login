@@ -30,25 +30,51 @@
         </div>
 
         <div class="nav-right">
-        <button class="nav-button login" >login</button>
+        <a href="login.html">
+        <button class="nav-button login"  ">login</button>
+        </a>
+        <a href="signup.html">
         <button class="nav-button signup">sign up</button>
+        </a>
         <img src="/assets/account.png" alt="Profile" class="profile-icon">
         </div>
 
     </nav>
 
-    <h1>holy signup</h1>
-    <div id="signupForm">
-        <p v-if="message">{{message}}</p>
-    <form  v-on:submit.prevent="signup">
-        input: <input type="text" id="username" v-model="username" placeholder="Username"><br>
-        email: <input type="email" id="email" v-model="email" placeholder="Email"><br>
-        password: <input type="password" id="password" v-model="password" placeholder="Password"><br>
-        confirm password: <input type="password" id="confirmPassword" v-model="confirmPassword" placeholder="Confirm Password"><br>
-        <input type="checkbox" id="terms">
-        <label for="terms"> I agree to the terms and conditions</label><br>
-        <button type="submit">Sign Up</button>
-    </form>
+    <div class="screen">
+        <div id="signupForm" class="signup-form">
+
+        <h1 class="signup-title">Sign-up</h1>
+
+            <p v-if="message">{{message}}</p>
+        <form  v-on:submit.prevent="signup">
+
+            <p>input:</p>
+            <input type="text" id="username" v-model="username" placeholder="Username"><br>
+
+            <p> email: </p>
+            <input type="email" id="email" v-model="email" placeholder="Email"><br>
+
+            <p>password:</p>
+            <input type="password" id="password" v-model="password" placeholder="Password"><br>
+
+            <p>confirm password:</p>
+            <input type="password" id="confirmPassword" v-model="confirmPassword" placeholder="Confirm Password"><br>
+            
+            <br>
+
+            <input type="checkbox" id="terms">
+            <label for="terms"> I agree to the terms and conditions</label>
+            
+            <br>
+
+            <button type="submit" class="submit">Submit</button>
+        </form>
+        </div>
+
+        <div>
+            <img src="/assets/iguana.png" alt="iguana" class="sign-up-background-image">
+        </div>
     </div>
 </body>
 </html>

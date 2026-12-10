@@ -1,6 +1,7 @@
 * {
     margin: 0;
     padding: 0;
+    text-decoration: none;
 }
 
 :root {
@@ -71,8 +72,6 @@ nav {
         height: 30px;
         margin: 10px;
         filter: invert(100%);
-        
-        
     }
 
 .signup {
@@ -83,6 +82,9 @@ nav {
         cursor: pointer;
         &:hover {
             animation: button-fade-signup 0.2s ease forwards;
+        }
+        &:active{
+            filter: brightness(70%);
         }
     }
 
@@ -116,4 +118,61 @@ nav {
     font-size: 1rem;
     margin: 10px;
     opacity: 0.5;
+}
+
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: 'Noto Sans Display', sans-serif;
+}
+
+
+
+.signup-form {
+    max-width: 400px;
+    margin-left: 5em;
+    margin-right: auto;
+    width: 20em;
+    padding: 20px;
+    
+
+    
+    h1, h2, h3, h4, h5, h6 {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    margin: 1em 0;
+    }
+
+    p{
+        margin:.5em;
+        margin-left: 0;
+    }
+
+    input{
+        padding: .3em;
+        width:100%;
+    }
+
+    #terms{
+        padding: .3em;
+        width:5%;
+    }
+
+    .submit{
+        font-size: 20px;
+        font-family: 'Barlow Semi Condensed', sans-serif;
+        margin: .7em;
+        margin-left: 0;
+        padding: .1em;
+    }
+}
+
+.sign-up-background-img{
+    margin-left: auto;
+    margin-right: 0;
+
+}
+
+.screen{
+    display: flex;
 }
