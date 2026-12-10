@@ -1,7 +1,13 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
+import os
 import sqlite3
 
 app = Flask(__name__)
+
+#no idea how this does what it does, but it works so I won't touch it
+@app.route('/assets/<path:filename>')
+def assets(filename):
+    return send_from_directory(os.path.join(app.root_path, 'assets'), filename)
 
 def init_db():
     with sqlite3.connect('database/users.db') as conn:
