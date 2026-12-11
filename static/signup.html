@@ -49,22 +49,22 @@
             <p v-if="message">{{message}}</p>
         <form  v-on:submit.prevent="signup">
 
-            <p>input:</p>
+            <p>Username:</p>
             <input type="text" id="username" v-model="username" placeholder="Username"><br>
 
-            <p> email: </p>
+            <p>Email: </p>
             <input type="email" id="email" v-model="email" placeholder="Email"><br>
 
-            <p>password:</p>
+            <p>Password:</p>
             <input type="password" id="password" v-model="password" placeholder="Password"><br>
 
-            <p>confirm password:</p>
+            <p>Confirm Password:</p>
             <input type="password" id="confirmPassword" v-model="confirmPassword" placeholder="Confirm Password"><br>
             
             <br>
 
             <input type="checkbox" id="terms" v-model="termsAccepted">
-            <label for="terms"> I agree to the <a href="termsAndConditions.html">terms and conditions</a></label>
+            <label for="terms">I agree to the <a href="termsAndConditions.html">terms and conditions</a></label>
             
             <br>
 
