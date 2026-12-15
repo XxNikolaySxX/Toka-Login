@@ -8,6 +8,7 @@
     --focus-pressed-color: #a18834;
     --heading-font: 'Barlow Semi Condensed', sans-serif;
     --body-font: 'Noto Sans Display', sans-serif;
+
 }
 
 * {
@@ -130,6 +131,20 @@ nav {
 footer {
     background-color: var(--background-color-dark);
     margin-top: auto;
+
+    .links{
+        justify-content: space-around;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+        display: flex;
+        flex-wrap: wrap;
+
+        > * {
+        margin: 1em 10%;
+        color: var(--text-color);
+        opacity: .5;
+        }
+    }
 }
 
 
