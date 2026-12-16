@@ -47,8 +47,8 @@
 
         <h1 class="signup-title">Sign-up</h1>
 
-            <p v-if="message">{{message}}</p>
-        <form  v-on:submit.prevent="signup">
+            
+        <form  v-on:submit.prevent="signup()">
 
             <p>Username:</p>
             <input type="text" id="username" v-model="username" placeholder="Username"><br>
@@ -68,8 +68,11 @@
             <label for="terms">I agree to the <a href="termsAndConditions.html">terms and conditions</a></label>
             
             <br>
-
-            <button type="submit" class="submit">Submit</button>
+            <p v-if="message" style="color: lightcoral">{{message}}</p>
+            <a v-if="signupUrl" :href="signupUrl">Continue</a>
+            <button type="submit" class="submit">
+                Submit
+            </button>
         </form>
         </div>
 

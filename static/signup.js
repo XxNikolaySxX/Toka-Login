@@ -1,24 +1,24 @@
 Vue.createApp({
     data() {
         return {
-            username: '',
-            email: '',
-            password: '',
-            confirmPassword: '',
+            username: 'qwertyuiop',
+            email: 'a@a.a',
+            password: 'asd',
+            confirmPassword: 'asd',
             termsAccepted: false,
             message: '',
+            user: [],
+            currentUserId: '',
+            signupUrl: '',
         }
     },
     methods: {
-        test() {
-            console.log('Test button clicked');
-        },
-
+        
         async signup() {
             console.log('Signing up with:', this.username, this.email, this.password);
-
+            
             this.checkFieldsFilled()
-
+            
             if (this.checkTermsAccepted() && this.checkPasswordMatch() && this.checkFieldsFilled()) {
                 const response = await fetch('/api/signup', {
                     method: 'POST',
@@ -33,16 +33,18 @@ Vue.createApp({
                 });
                 const result = await response.json();
                 console.log('Signup result:', result);
-                if (result.success) {
-                    this.message = 'Signup successful!';
+                if (response.ok) {
+                    this.message = result.message || 'Signup successful.';
+                    this.currentUserId = result.lastRowId;
+                    this.signupUrl = `/active-user-id=${encodeURIComponent(this.currentUserId)}`;
                 } else {
-                    this.message = 'An error occurred during signup.';
+                    this.message = result.error || 'An error occurred during signup.';
                 }
             }
         },
         checkPasswordMatch() {
             if (this.password !== this.confirmPassword) {
-                this.message = 'Passwords do not match!';
+                this.message = 'Passwords do not match.';
                 return false;
             }
             return true;
@@ -54,7 +56,7 @@ Vue.createApp({
             }
             return true;
         },
-
+        
         checkFieldsFilled() {
             if (!this.username) {
                 this.message = 'Please enter a username';
@@ -73,6 +75,6 @@ Vue.createApp({
                 return false;
             }
             return true;
-        }
-    }
+        },
+    },
 }).mount('#signupForm')

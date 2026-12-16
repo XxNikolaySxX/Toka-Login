@@ -47,8 +47,9 @@ def signup_user():
         try:
             cursor.execute('INSERT INTO users (username, email, password) VALUES (?, ?, ?)', 
                            (username, email, password))
+            last_row_id = cursor.lastrowid
             conn.commit()
-            return jsonify({'message': 'User registered successfully'}), 201
+            return jsonify({'message': 'User registered successfully', 'lastRowId': last_row_id}), 201
         except sqlite3.IntegrityError as error:
             error_message = str(error)
             if 'UNIQUE constraint failed:' in error_message:
@@ -56,9 +57,22 @@ def signup_user():
                     return jsonify({'error': 'Username already exists'}), 400
                 elif 'users.email' in error_message:
                     return jsonify({'error': 'Email already exists'}), 400
+            return jsonify({'error': 'Unkown'}), 400
 
-        return jsonify({'message': 'User registered successfully'}), 201
 
+@app.route('/api/get-user/<email>', methods=['GET'])
+def get_user_by_email(email):
+    with sqlite3.connect('database/users.db') as conn:
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        cursor.execute(
+            'SELECT * FROM users WHERE email = ?',
+            (email,)
+            )
+        user = cursor.fetchone()
+    if user is None:
+        return jsonify({'error': 'User not found'}), 404
+    return dict(user)
 
 
 if __name__ == '__main__':
